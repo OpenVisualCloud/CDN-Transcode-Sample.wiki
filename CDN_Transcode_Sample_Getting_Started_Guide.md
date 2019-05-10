@@ -29,9 +29,9 @@
             * [VLC playback](#vlc-playback-1)
 
 
-This document describes how to run the CDN Transcode Sample (abbr as CTS) step by step. Please refer to [reference architecture](CDN_Transcode_Sample_RA.md) to understand the CTS reference architecture design and how CTS works.
+This document describes how to run the CDN Transcode Sample step by step. Please refer to [reference architecture](CDN_Transcode_Sample_RA.md) to understand the sample reference architecture design and how the sample works.
 
-The CTS provides two kinds of services - `live streaming` and `VOD`, and this guide just shows how to use the services in a simplest and typical way which can be scaled out to more complex environment. E.g.: in this guide, the docker images for transcoder server and cdn edge server are hosted on the same physical server. In real case, they can be hosted on differented servers located in different places in the CDN network.
+The sample provides two kinds of services - `live streaming` and `VOD`, and this guide just shows how to use the services in a simplest and typical way which can be scaled out to more complex environment. E.g.: in this guide, the docker images for transcoder server and cdn edge server are hosted on the same physical server. In real case, they can be hosted on different servers located in different places in the CDN network.
 
 # Prerequisites
 In this document, we'll use the simplest example to show how to build up the pipeline for different user scenarios. To simply the setup, we'll host docker nodes on the same physical server (named as "CDN-Transcode Server" in this document). One Streaming Server will be used as well to RTMP stream the source video content to CDN-Transcode Server, however you can omit Streaming Server if you want to just use local video content on CDN-Transcode Server. A client system is also needed to playback the transcoded video streams.
@@ -227,23 +227,37 @@ ffmpeg -i rtmp://10.67.117.70/live/bbb_sunflower_1080p_30fps_normal \
 
 **Note**: for live ABR (using ffmpeg to trancode in 3 variants, and nginx produce one manifest, there are only 3 different resolutions and bit rates supported in live ABR).
 Run below commands on live transcode docker instance, the suffix "hi" corresponds to the maximum resolution or bit rate, the suffix "mid" corresponds to the medium resolution or bit rate and the suffix "low" corresponds to the minimum resolution or bit rate.
+For DASH
 ```
 ffmpeg -i rtmp://10.67.117.70/live/bbb_sunflower_1080p_30fps_normal -vf scale=1920:1080 -c:v libsvt_hevc -b:v 8M -f flv \
  rtmp://nginx/dash/big_buck_bunny_hi -vf scale=1280:720 -c:v libsvt_hevc -b:v 4M -f flv \
+ rtmp://nginx/dash/big_buck_bunny_mid -vf scale=854:480 -c:v libsvt_hevc -b:v 2M -f flv \
+ rtmp://nginx/dash/big_buck_bunny_low -abr_pipeline
+```
+For HLS
+```
+ffmpeg -i rtmp://10.67.117.70/live/bbb_sunflower_1080p_30fps_normal -vf scale=1920:1080 -c:v libsvt_hevc -b:v 8M -f flv \
+ rtmp://nginx/hls/big_buck_bunny_hi -vf scale=1280:720 -c:v libsvt_hevc -b:v 4M -f flv \
  rtmp://nginx/hls/big_buck_bunny_mid -vf scale=854:480 -c:v libsvt_hevc -b:v 2M -f flv \
  rtmp://nginx/hls/big_buck_bunny_low -abr_pipeline
 ```
 
-Configure below parameters on nginx docker instance, the "max" flag which indicate which representation should have max witdh and height and so use it to create the variant manifest.
+Configure below parameters on nginx docker instance, the "max" flag which indicate which representation should have max witdh and height and so use it to create the variant manifest on DASH.
 ```
 rtmp {
   server {
+    ......
+    application hls {
+      ......
+      hls_variant _low BANDWIDTH=2048000 RESOLUTION=854x480;
+      hls_variant _mid BANDWIDTH=4096000 RESOLUTION=1280x720;
+      hls_variant _hi  BANDWIDTH=8192000 RESOLUTION=1920x1080;
+    }
     application dash {
       ......
       dash_variant _low bandwidth="2048000" width="854" height="480";
       dash_variant _med bandwidth="4096000" width="1280" height="720";
       dash_variant _hi bandwidth="8192000" width="1920" height="1080" max;
-      ......
     }
   }
 }
