@@ -1,6 +1,6 @@
 # CDN Transcode Sample Auto Deployment By Use Docker Swarm/Docker-compose Getting Started Guide
 
-   * [Auto deployment by use docker swarm/docker-compose](#auto-deployment by use docker swarm/docker-compose)
+   * [Auto deployment by use docker swarm\/docker-compose](#auto-deployment by use docker swarm\/docker-compose)
       * [Start CDN transcode service](#start-cdn-transcode-service)
       * [Playback](#playback)
          * [Web browser playback](#web-browser-playback)
