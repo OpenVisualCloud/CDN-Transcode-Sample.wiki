@@ -158,5 +158,5 @@ Visit https://\<CDN-Transcode Server IP address\>/ using any web browser, you wi
 Same as auto deployment, you can use VLC client as well following instructions in the above section.
 **Note**: for adaptative streaming, please run below commands.
 ```
-vlc https://\<CDN-Transcode Server IP address\> /dash/big_buck_bunny.mpd
+vlc https://<CDN-Transcode Server IP address>/dash/big_buck_bunny.mpd
 ```
