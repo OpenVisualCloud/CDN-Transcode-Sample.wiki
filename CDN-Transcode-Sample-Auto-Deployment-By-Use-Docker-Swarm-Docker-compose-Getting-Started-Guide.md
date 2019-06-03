@@ -1,13 +1,13 @@
 # CDN Transcode Sample Auto Deployment By Use Docker Swarm/Docker-compose Getting Started Guide
 
-   * [Auto deployment by use docker swarm\/docker-compose](#auto-deployment by use docker swarm\/docker-compose)
+   * [Auto deployment](#auto-deployment)
       * [Start CDN transcode service](#start-cdn-transcode-service)
       * [Playback](#playback)
          * [Web browser playback](#web-browser-playback)
          * [VLC playback](#vlc-playback)
 
 
-## Auto deployment by use docker swarm/docker-compose 
+## Auto deployment
 The auto deploy supports both docker swarm and docker compose. You're recommended to use docker compose in this sample. The auto deploy will deploy the live streaming and VOD services automatically using a default video stream "big buck bunny" as an example. To simply the setup, the original source video content are local content but not streamed from the RTMP streaming server.
 
 **Note**: If you want to use other video clips to try the auto deployment, you can simply copy the clips into <CDN-Transcode-Sample>/volume/video/archive folder, then run below command to generate video clip thumbnails. The transcode service will perform 1:N transcoding for these video clips. It's recommended to use .mp4 video clip files.
