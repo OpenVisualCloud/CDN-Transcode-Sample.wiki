@@ -2,7 +2,7 @@
 
    * [CDN Transcode Sample Getting Started Guide](#cdn-transcode-sample-getting-started-guide)
    * [Prerequisites](#prerequisites)
-      * [Setup CDN-Transcode Server](#Optional:-setup-cdn-transcode-server)
+      * [Setup CDN-Transcode Server](#optional:-setup-cdn-transcode-server)
       * [Setup Streaming Server](#setup-streaming-server)
       * [Setup Client](#setup-client)
    * [Build](#build)
