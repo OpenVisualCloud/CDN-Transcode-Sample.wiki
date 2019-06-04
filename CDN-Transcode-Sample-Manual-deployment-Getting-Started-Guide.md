@@ -1,21 +1,3 @@
-# CDN Transcode Sample Manual deployment Getting Started Guide
-
-      * [Manual deployment](#manual-deployment)
-         * [Setup network topology](#setup-network-topology)
-         * [Config CDN-Transcode Server](#config-cdn-transcode-server)
-         * [Config Streaming Server](#config-streaming-server)
-         * [Start CDN transcode service](#start-cdn-transcode-service-1)
-            * [Start zookeeper service](#start-zookeeper-service)
-            * [Start kafka service](#start-kafka-service)
-            * [Start live transcode docker](#start-live-transcode-docker)
-            * [Start VOD transcode service](#start-vod-transcode-service)
-            * [Start nginx web service](#start-nginx-web-service)
-            * [Start live transcode service](#start-live-transcode-service)
-         * [Playback](#playback-1)
-            * [Web browser playback](#web-browser-playback-1)
-            * [VLC playback](#vlc-playback-1)
-
-
 # Manual deployment
 The manual deployment give an example to users who want to use this sample as a base to build up more complicated CDN transcode solution. 
 
