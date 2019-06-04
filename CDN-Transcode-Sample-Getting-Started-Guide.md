@@ -2,7 +2,7 @@
 
    * [CDN Transcode Sample Getting Started Guide](#cdn-transcode-sample-getting-started-guide)
    * [Prerequisites](#prerequisites)
-      * [Setup CDN-Transcode Server](#optional:-setup-cdn-transcode-server)
+      * [Setup CDN-Transcode Server](#optional:setup-cdn-transcode-server)
       * [Setup Streaming Server](#setup-streaming-server)
       * [Setup Client](#setup-client)
    * [Build](#build)
@@ -44,7 +44,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
 
-## Optional: Setup Streaming Server
+## Optional:Setup Streaming Server
 As mentioned above, Streaing Server is not a must, you can skip this section if you do not want to stream the source via RTMP.
 - Install Ubuntu 18.04 on Streaming Server, and configure the IP address & proxy properlly.
 - Install FFmpeg
