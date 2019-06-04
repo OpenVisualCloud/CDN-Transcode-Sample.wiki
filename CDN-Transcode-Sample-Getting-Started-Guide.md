@@ -8,8 +8,8 @@
    * [Build](#build)
    * [Deploy](#deploy)
       * [Auto deployment](#auto-deployment)  
-            * [Auto deployment using docker swarm/compose](#auto-deployment-using-docker-swarm/compose)
-            * [Auto deployment using kubernetes](#auto-deployment-using-kubernetes)
+            * [Auto deployment using docker swarm/compose](#auto-deployment-using-docker-swarm/compose)  
+            * [Auto deployment using kubernetes](#auto-deployment-using-kubernetes)  
       * [Manual deployment](#manual-deployment)
 
 
