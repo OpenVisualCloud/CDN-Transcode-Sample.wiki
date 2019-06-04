@@ -28,6 +28,7 @@ make stop_docker_swarm
 ```
 
 Run below steps on CDN-Transcode server to start/stop docker compose service.
+- start/stop docker compose services
 ```bash
 make start_docker_compose
 make stop_docker_compose
