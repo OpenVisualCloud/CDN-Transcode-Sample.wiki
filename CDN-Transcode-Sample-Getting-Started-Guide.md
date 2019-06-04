@@ -30,21 +30,10 @@ Below is the basic block diagram for the sample setup:
 **Note**: for `live streaming` and `VOD` in this document, it refers the interaction between `CDN-Transcode Server` and `Client`, not refers interaction between `Streaming Server` and `CDN-Transcode Server`.
 ## Setup CDN-Transcode Server
 - Install Ubuntu 18.04/CentOS 7.6 on CDN-Transcode Server, and configure the IP address & proxy properlly.
-- Install [docker.ce](https://docs.docker.com/install).
-- Install [docker compose](https://docs.docker.com/compose/install) by referencing docker composer setup guide. Version 1.20+ is required.
+- Install the third-party dependency Libraries and tools.
 ```
-sudo curl -L "https://github.com/docker/compose/releases/download/1.24.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+script/install_dependency.sh
 ```
-- Install [kompose](https://github.com/kubernetes/kompose/blob/master/docs/installation.md) by referencing kubernetes kompose setup guide. Version 1.16+ is required.
-```
-sudo curl -L https://github.com/kubernetes/kompose/releases/download/v1.18.0/kompose-linux-amd64 -o /usr/local/bin/kompose
-```
-- Install python3, pip3 and ruamel.yaml
-
-|  Ubuntu 18.04 | CentOS 7.6 |
-|:--------------|:-----------|
-|(1) sudo apt-get install -y python3-pip |(1) sudo yum install -y python36 python36-pip |
-|(2) pip3 install ruamel.yaml            |(2) pip3 install ruamel.yaml                  |
 
 - Setup docker network proxy
 You may need to setup the docker proxy on CDN-Transcode Server. Below is an example to directly use the host proxy as the docker proxy.
@@ -55,7 +44,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
 
-## Setup Streaming Server
+## Optional: Setup Streaming Server
 As mentioned above, Streaing Server is not a must, you can skip this section if you do not want to stream the source via RTMP.
 - Install Ubuntu 18.04 on Streaming Server, and configure the IP address & proxy properlly.
 - Install FFmpeg
@@ -82,9 +71,23 @@ make
 # Deploy
 The sample supports both auto deployment and manual deployment. The auto deployment will help users to have quick try to use this sample while the manual deployment give more flexibility for customerization.
 ## Auto deployment
-The auto deploy supports both docker swarm, docker compose and kubernetes. 
-- [Auto deployment by use docker swarm/compose](doc/CDN_Transcode_Sample_Auto_Deployment_By_Use_Docker Swarm/Compose_Getting_Started_Guide.md)
-- [Auto deployment by use kubernetes](doc/CDN_Transcode_Sample_Auto_Deployment_By_Use_Kubernetes_Getting_Started_Guide.md)
+The auto deploy supports both docker swarm, docker compose and kubernetes. The auto deploy will deploy the live streaming and VOD services automatically using a default video stream "big buck bunny" as an example. To simply the setup, the original source video content are local content but not streamed from the RTMP streaming server.
+
+**Note**: If you want to use other video clips to try the auto deployment, you can simply copy the clips into <CDN-Transcode-Sample>/volume/video/archive folder, then run below command to generate video clip thumbnails. The transcode service will perform 1:N transcoding for these video clips. It's recommended to use .mp4 video clip files.
+```
+ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail,scale=640:360" -frames:v 1 -y <CDN-Transcode-Sample>/volume/video/archive/<clip_name>.png
+```
+### Auto deployment using docker swarm/compose
+Please refer to [How to deploy CDN Transcode Sample using docker swarm on E5](doc/How to deploy CDN Transcode Sample using docker swarm on E5.md)
+### Auto deployment using kubernetes
+#### Set up kubernetes environment
+Please refer to [How to set up Kubernetes environment](doc/How to set up Kubernetes environment.md)
+#### Auto deployment using kubernetes on E3
+Please refer to [How to deploy CDN Transcode Sample using Kubernetes on E3](doc/How to deploy CDN Transcode Sample using Kubernetes on E3.md)
+#### Auto deployment using kubernetes on E5
+Please refer to [How to deploy CDN Transcode Sample using Kubernetes on E5](doc/How to deploy CDN Transcode Sample using Kubernetes on E5.md)
+#### Auto deployment using kubernetes on VCA2
+Please refer to [How to deploy CDN Transcode Sample using Kubernetes on VCA2](doc/How to deploy CDN Transcode Sample using Kubernetes on VCA2.md)
 
 ## Manual deployment
--  [Manual Deployment](doc/CDN_Transcode_Sample_Manual_Deployment_Getting_Started_Guide.md)
+The manual deployment give an example to users who want to use this sample as a base to build up more complicated CDN transcode solution. please refer to [How to deploy CDN Transcode Sample by manual](doc/How to deploy CDN Transcode Sample by manual.md)
