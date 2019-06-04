@@ -1,6 +1,4 @@
 # Manual deployment
-The manual deployment give an example to users who want to use this sample as a base to build up more complicated CDN transcode solution. 
-
 ## Setup network topology
 In this guide we use a very simple topology diagram to showcase the interconnection between each nodes. Below is an example:
 ```
