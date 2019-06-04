@@ -15,21 +15,22 @@ The auto deploy supports both docker swarm and docker compose. You're recommende
 ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail,scale=640:360" -frames:v 1 -y <CDN-Transcode-Sample>/volume/video/archive/<clip_name>.png
 ```
 ### Start CDN transcode service
-Run below steps on CDN-Transcode server to stop/start docker swarm service.
+Run below steps on CDN-Transcode server to start/stop docker swarm service.
 
 - Initialize docker swarm if you have not
 ```bash
 sudo docker swarm init
 ```
-- Restart docker swarm services
+- start/stop docker swarm services
 ```bash
-make stop_docker_swarm
 make start_docker_swarm
+make stop_docker_swarm
 ```
-- Restart docker-compose service
+
+Run below steps on CDN-Transcode server to start/stop docker compose service.
 ```bash
-make stop_docker_compose
 make start_docker_compose
+make stop_docker_compose
 ```
 ### Playback
 #### Web browser playback
