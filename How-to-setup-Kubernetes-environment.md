@@ -1,4 +1,4 @@
-# Kubernetes environment set up
+# Setup kubernetes environment
 ## On ubuntu
 Scripts can refer to [Kubeadm script](scripts/)
 
