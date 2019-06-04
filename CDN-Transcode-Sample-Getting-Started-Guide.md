@@ -7,7 +7,9 @@
       * [Setup Client](#setup-client)
    * [Build](#build)
    * [Deploy](#deploy)
-      * [Auto deployment](#auto-deployment)
+      * [Auto deployment](#auto-deployment)  
+            * [Auto deployment using docker swarm/compose](#auto-deployment-using-docker-swarm/compose)
+            * [Auto deployment using kubernetes](#auto-deployment-using-kubernetes)
       * [Manual deployment](#manual-deployment)
 
 
@@ -80,8 +82,8 @@ ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail
 ### Auto deployment using docker swarm/compose
 Please refer to [How to deploy CDN Transcode Sample using docker swarm on E5](doc/How to deploy CDN Transcode Sample using docker swarm on E5.md)
 ### Auto deployment using kubernetes
-#### Set up kubernetes environment
-Please refer to [How to set up Kubernetes environment](doc/How to set up Kubernetes environment.md)
+#### Setup kubernetes environment
+Please refer to [How to setup Kubernetes environment](doc/How to setup Kubernetes environment.md)
 #### Auto deployment using kubernetes on E3
 Please refer to [How to deploy CDN Transcode Sample using Kubernetes on E3](doc/How to deploy CDN Transcode Sample using Kubernetes on E3.md)
 #### Auto deployment using kubernetes on E5
