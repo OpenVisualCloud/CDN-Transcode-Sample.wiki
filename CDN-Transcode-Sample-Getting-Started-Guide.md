@@ -73,13 +73,13 @@ make
 # Deploy
 The sample supports both auto deployment and manual deployment. The auto deployment will help users to have quick try to use this sample while the manual deployment give more flexibility for customerization.
 ## Auto deployment
-The auto deploy supports both docker swarm, docker compose and kubernetes. The auto deploy will deploy the live streaming and VOD services automatically using a default video stream "big buck bunny" as an example. To simply the setup, the original source video content are local content but not streamed from the RTMP streaming server.
+The auto deploy supports both docker swarm and kubernetes. The auto deploy will deploy the live streaming and VOD services automatically using a default video stream "big buck bunny" as an example. To simply the setup, the original source video content are local content but not streamed from the RTMP streaming server.
 
 **Note**: If you want to use other video clips to try the auto deployment, you can simply copy the clips into <CDN-Transcode-Sample>/volume/video/archive folder, then run below command to generate video clip thumbnails. The transcode service will perform 1:N transcoding for these video clips. It's recommended to use .mp4 video clip files.
 ```
 ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail,scale=640:360" -frames:v 1 -y <CDN-Transcode-Sample>/volume/video/archive/<clip_name>.png
 ```
-### Auto deployment using docker swarm/compose
+### Auto deployment using docker swarm
 Please refer to [How to deploy CDN Transcode Sample using docker swarm on E5](doc/How to deploy CDN Transcode Sample using docker swarm on E5.md)
 ### Auto deployment using kubernetes
 #### Setup kubernetes environment
