@@ -46,7 +46,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
 
-## Optional:Setup Streaming Server
+## Setup Streaming Server (Optional)
 As mentioned above, Streaing Server is not a must, you can skip this section if you do not want to stream the source via RTMP.
 - Install Ubuntu 18.04 on Streaming Server, and configure the IP address & proxy properlly.
 - Install FFmpeg
