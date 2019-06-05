@@ -1,4 +1,4 @@
-# Docker swarm/compose Deployment on E5
+# Docker swarm deployment on E5
 ## Start CDN transcode service
 Run below steps on CDN-Transcode server to start/stop docker swarm service.
 
@@ -12,12 +12,6 @@ make start_docker_swarm
 make stop_docker_swarm
 ```
 
-Run below steps on CDN-Transcode server to start/stop docker compose service.
-- start/stop docker compose services
-```bash
-make start_docker_compose
-make stop_docker_compose
-```
 ## Playback
 ### Web browser playback
 Visit https://\<CDN-Transcode Server IP address\>/ using any web browser, you will see the playlist and then click any of the streams in the playlist to playback.
