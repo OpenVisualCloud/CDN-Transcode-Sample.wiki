@@ -1,44 +1,50 @@
 # Kubernetes Deployment on VCA2
-## Enable VCA2 (Card0 CPU0 for Example)
+## Enable VCA2 (Card 0 CPU 0 for Example)
+On CDN-Transcode Server, run below command to start VCA2:
+Note: Please get vcad file from the VCA2 card owner.
 ```shell
 $ vcactl blockio open 0 0 vcablk0 RW vca_disk30_reference_k4.19_ubuntu18.04_5.7.1-0.vcad
 $ vcactl boot 0 0 vcablk0
 $ vcactl status
 Card: 0 Cpu: 0 STATE: net_device_ready
 ```
-### Check the list for image
+If the status is not "net_device_ready", please boot again.
+### Get IP of Card 0 Cpu 0
+On CDN-Transcode Server, run below command to get the IP of Card 0 Cpu 0:
 ```shell
-$ vcactl blockio list
- Card   Cpu      Name     State     Mode  Size(MB) FilePath
-------------------------------------------------------------
-    0     0   vcablk0    active       RW     30720 vca_disk30_reference_k4.19_ubuntu18.04_5.7.1-0.vcad
 $ vcactl network ip
 Card 0 Cpu 0:
 172.31.1.1
 ```
-### Set up Network
-Scripts can refer to [Kubeadm script](scripts/)
+### Set up VCA2 Network
+On CDN-Transcode Server, run below command to enable VCA2 network:
 ```shell
-$ ./enable_nat.sh
+$ scripts/enable_nat.sh
 ```
-### Modify node name
+### Modify the VCA2 Card 0 Cpu 0's node name
+On CDN-Transcode Server, run below command to modify node name and reboot:
 ```shell
 $ vcactl config 0 0 node-name vca-node00-k8s
-```
-### Reboot node
-```shell
-$ vcactl boot 0 0 vcablk0
+$ vcactl reboot 0 0 vcablk0
 $ vcactl status
 Card: 0 Cpu: 0 STATE: net_device_ready
 ```
+If the status is not "net_device_ready", please boot again.
 
 ## Enable Intel GPU plugin on VCA2
+On CDN-Transcode Server, run below command to login VCA2
+```shell
+ssh root@172.31.1.1
+```
+Note: password is vista1
 ### Verify kubelet socket exists in /var/lib/kubelet/device-plugins/ directory
+On VCA2, run below command to verify socket:
 ```shell
 $ ls /var/lib/kubelet/device-plugins/kubelet.sock
 /var/lib/kubelet/device-plugins/kubelet.sock
 ```
 ### Set up Go environment
+On VCA2, run below command to install go:
 ```shell
 $ wget https://dl.google.com/go/go1.11.2.linux-amd64.tar.gz
 $ tar -C /usr/local -xzf go1.11.2.linux-amd64.tar.gz
@@ -47,6 +53,7 @@ $ go version
 go version go1.11.2 linux/amd64
 ```
 ### Get source code
+On VCA2, run below command to compile:
 ```shell
 $ mkdir -p /usr/local/go/src/github.com/intel
 $ cd /usr/local/go/src/github.com/intel
