@@ -1,58 +1,52 @@
-# Setup kubernetes environment
-## On ubuntu
-
-
-### Master on CDN-Trancode-Server
-Please run below script on CDN-Transcode-Server:
+# Setup Kubernetes environment
+## On ubuntu (currently only support ubuntu) 
+###  Setup Kubernetes master node
+On CDN-Transcode Server, run below command to setup Kubernetes master node(treat CDN-Trancode-Server as Kubernetes master node by default):
 ```shell
 $ scripts/Kubernetes_setup_ubuntu_master.sh
 ```
+Note: If you have VCA2, please copy the Kubernetes join command from output message.
 
-#### Start Dashboard
-Dashboard scripts can refer to [Dashboard script](deployment/kubernetes/dashboard/)
+#### Start Kubernetes dashboard
+On CDN-Transcode Server, run below command to start Kubernetes dashboard:
 ```shell
 $ cd deployment/kubernetes/dashboard
 $ ./start_dashboard.sh
 $ kubectl proxy
 ```
-#### Sign in with token then display the Dashboard
+#### Get admin-user's token
 ```shell
 $ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}') | grep token: | awk '{print $2}'
 ```
-the token is like:
-```shell
-eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJhZG1pbi11c2VyLXRva2VuLWxuc2p6Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImFkbWluLXVzZXIiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJmNzJjMDNkNS01ZjVhLTExZTktYTI2MC0wMGEwYTU5M2IyYTciLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06YWRtaW4tdXNlciJ9.sHN_V_fZm8fj3OuwzMqAD1GJnffbNbE6SIsBHeFEZmDu9irsF3vnCWQeHFDHNQg66YbpK_j6iLts42GXrJ6QvpAahM-Lqt862PhR06UXJhVROgG-KAQ2qpOxj9f5VKOKfWHG8OOMknRu871Zgc1PQMpYYefpLvFHcP6eQIbDFWq-JwVQTQS3Jjn_cNbamxkU01JY9JLS9AmfuQUfErmzAmWCqC9fWAXH-5A4EV9L2hDPFIvh1cLX-XURTMFeNbHBqv5n2n31rkzWKCP0C3aduAfzRp3UV2-Tt6b1aGgplaEWE0WgG4Q4j_WWD8Mq1W7CoUhTuFlLjfucTv4Q9U44gQScreenshort
-```
-####  Visit Dashboard by Web browser
-- Open with web browser on CDN-Transcode-Server
-http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/
+####  Access dashboard page by web browser
+Visit http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/ using any web browser on CDN-Transcode Server, you will see the login page and then copy the gotten token to login. 
 
-
-### Optional: Slave machine
+### Setup Kubernetes slaver node (Optional, only VCA2 needed)
+On VCA2, run below command to setup Kubernetes slaver node(treat VCA2 as Kubernetes slaver node by default):
 ```shell
 $ scripts/Kubernetes_setup_ubuntu_node.sh
 ```
-#### Please replace follow with correct command which is outputted by Master output
-```shell
-$ kubeadm join Master_IP:6443 --token 2ua9p6.wzwpqhff5a3xupu6 \
---discovery-token-ca-cert-hash sha256:de7bfedccdf99e9aed0af2197d82aa890d20af6e70fe315339c05560cf200a60
-```
+#### Join Kubernetes slaver node
+On VCA2, run gotten Kubernetes join command to join Kubernetes slaver node:
 Notice:
-- If occured error about hostname, Please according to the Err Message to modify the hostname.
+- If occured error about hostname, Please according to the error message to modify the hostname.
 - Set correct DNS at /etc/resolv.conf
 
-### Check k8s on master
+### Check Kubernetes status
+On CDN-Transcode Server, run below command to check Kubernetes status whether they are all ready:
 ```shell
 $ kubectl get nodes
 NAME             STATUS   ROLES    AGE     VERSION
 master-hostname  Ready    master   6d21h   v1.14.1
 node-hostname    Ready    <none>   6d21h   v1.14.1
 ```
-### Install NFS on all machine(Make sure have CDN-Transcode-Sample source code)
+### Setup NFS environment (Make sure CDN-Transcode-Sample source code is downloaded and built on machine)
+If you have VCA2, run below command on CDN-Transcode Server and VCA2:
 ```shell
-$ ./nfs_setup_ubuntu.sh
+$ scripts/nfs_setup_ubuntu.sh
 ```
-### Remove the k8s env on Master and Node
+### Remove the Kubernetes environment
+On CDN-Transcode Server and VCA2, run below command to remove Kubernetes:
 ```shell
-$ ./Kubernetes_remove_ubuntu.sh
+$ scripts/Kubernetes_remove_ubuntu.sh
 ```
