@@ -4,7 +4,7 @@ Scripts can refer to [Kubeadm script](scripts/)
 
 ### Master
 ```shell
-$ ./Kubernetes_setup_ubuntu_master.sh
+$ scripts/Kubernetes_setup_ubuntu_master.sh
 ```
 
 #### Start Dashboard
