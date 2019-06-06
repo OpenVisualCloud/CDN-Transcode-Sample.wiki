@@ -1,7 +1,7 @@
 # Kubernetes Deployment on VCA2
 ## Enable VCA2 (Card 0 CPU 0 for Example)
-On CDN-Transcode Server, run below command to start VCA2:
-Note: Please get vcad file from the VCA2 card owner.
+On CDN-Transcode Server, run below command to start VCA2:  
+**Note**: Please get vcad file from the VCA2 card owner.
 ```shell
 $ vcactl blockio open 0 0 vcablk0 RW vca_disk30_reference_k4.19_ubuntu18.04_5.7.1-0.vcad
 $ vcactl wait-BIOS
@@ -73,4 +73,6 @@ Visit https://\<CDN-Transcode Server IP address\>/ using web browser, you will s
 
 ### VLC playback
 You can also use Windows VLC player to playback the HTTPs streams provided by the sample service. please run below commands.
-vlc https://\<CDN-Transcode Server IP address\>/hls/big_buck_bunny_1280x720/index.m3u8
+```
+vlc https://<CDN-Transcode Server IP address>/hls/big_buck_bunny_1280x720/index.m3u8
+```
