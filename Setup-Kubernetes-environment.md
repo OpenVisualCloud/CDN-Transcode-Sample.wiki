@@ -34,8 +34,8 @@ $ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | g
 ####  Access dashboard page by web browser
 Visit https://\<CDN-Transcode Server IP address\>:8080 using Firefox web browser, you will see the login page and then copy the gotten token to login. 
 
-### Setup Kubernetes slaver node (Optional, only VCA2 needed)
-You may need to setup the kubelet proxy on VCA2. Below is an example to directly use the host proxy as the kubelet proxy.
+### Setup Kubernetes slaver node (Optional, only for two or more machines)
+You may need to setup the kubelet proxy on these others machines. Below is an example to directly use the host proxy as the kubelet proxy.
 ```shell
 mkdir -p /etc/systemd/system/kubelet.service.d/
 printf "[Service]\nEnvironment=\"HTTPS_PROXY=$https_proxy\" \"NO_PROXY=$no_proxy\"\n" | sudo tee /etc/systemd/system/kubelet.service.d/proxy.conf
@@ -44,14 +44,14 @@ systemctl restart kubelet
 ```
 **Note**: These commands must be run as root.
 
-On VCA2, run below command to setup Kubernetes slaver node(treat VCA2 as Kubernetes slaver node by default):
+On these others machines, run below command to setup Kubernetes slaver node(treat these others machines as Kubernetes slaver node by default):
 ```shell
 $ script/Kubernetes_setup_ubuntu_node.sh
 ```
 **Note**: This script must be run as root.
 
 #### Join Kubernetes slaver node
-On VCA2, run gotten Kubernetes join command to join Kubernetes slaver node.
+On these others machines, run gotten Kubernetes join command to join Kubernetes slaver node.
 Note:
 - If occured error about hostname, Please according to the error message to modify the hostname.
 - Set correct DNS at /etc/resolv.conf
