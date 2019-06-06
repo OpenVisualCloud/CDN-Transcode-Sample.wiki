@@ -20,7 +20,7 @@ Card 0 Cpu 0:
 ### Set up VCA2 Network
 On CDN-Transcode Server, run below command to enable VCA2 network:
 ```shell
-$ scripts/enable_nat.sh
+$ script/enable_nat.sh
 ```
 ### Modify the VCA2 Card 0 Cpu 0's node name
 On CDN-Transcode Server, run below command to modify node name and reboot:
@@ -69,7 +69,7 @@ make start_kubernetes
 ```
 ## Playback
 ### Web browser playback
-Visit https://\<CDN-Transcode Server IP address\> using web browser, you will see the playlist and then click any of the streams in the playlist to playback.
+Visit https://\<CDN-Transcode Server IP address\>/ using web browser, you will see the playlist and then click any of the streams in the playlist to playback.
 
 ### VLC playback
 You can also use Windows VLC player to playback the HTTPs streams provided by the sample service. please run below commands.
