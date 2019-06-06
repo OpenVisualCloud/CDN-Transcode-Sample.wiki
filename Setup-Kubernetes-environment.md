@@ -76,7 +76,7 @@ $ script/nfs_setup_ubuntu.sh
 - This script must be run as root.
 
 ### Remove the Kubernetes environment
-On CDN-Transcode Server and VCA2, run below command to remove Kubernetes:
+On all machines, run below command to remove Kubernetes:
 ```shell
 $ script/Kubernetes_remove_ubuntu.sh
 ```
