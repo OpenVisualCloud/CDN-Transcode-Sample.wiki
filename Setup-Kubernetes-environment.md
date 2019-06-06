@@ -19,7 +19,6 @@ On CDN-Transcode Server, run below command to start Kubernetes dashboard:
 ```shell
 $ cd deployment/kubernetes/dashboard
 $ ./start_dashboard.sh
-$ kubectl proxy
 ```
 #### Get admin-user's token
 On CDN-Transcode Server, run below command to get the token
