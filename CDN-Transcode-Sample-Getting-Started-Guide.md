@@ -86,9 +86,9 @@ The auto deploy supports both docker swarm and kubernetes. The auto deploy will 
 ```
 ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail,scale=640:360" -frames:v 1 -y <CDN-Transcode-Sample>/volume/video/archive/<clip_name>.png
 ```
-- Auto deployment using docker swarm
+### Auto deployment using docker swarm
   For details, Please refer to [Deploy on Xeon E5 using docker swarm](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-using-docker-swarm)
-- Auto deployment using kubernetes
+### Auto deployment using kubernetes
   1. Setup kubernetes environment
      For details, Please refer to [Setup Kubernetes environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-environment)
   2. Auto deployment using kubernetes on E3
