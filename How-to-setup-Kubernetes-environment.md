@@ -1,6 +1,13 @@
 # Setup Kubernetes environment
 ## On ubuntu (currently only support ubuntu) 
 ###  Setup Kubernetes master node
+You may need to setup the kubele proxy on CDN-Transcode Server. Below is an example to directly use the host proxy as the kubelet proxy.
+```shell
+mkdir -p /etc/systemd/system/kubelet.service.d/
+printf "[Service]\nEnvironment=\"HTTPS_PROXY=$https_proxy\" \"NO_PROXY=$no_proxy\"\n" | sudo tee /etc/systemd/system/kubelet.service.d/proxy.conf
+systemctl daemon-reload
+systemctl restart kubelet
+```
 On CDN-Transcode Server, run below command to setup Kubernetes master node(treat CDN-Trancode-Server as Kubernetes master node by default):
 ```shell
 $ scripts/Kubernetes_setup_ubuntu_master.sh
@@ -22,6 +29,13 @@ $ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | g
 Visit https://\<CDN-Transcode Server IP address\>:8080 using any web browser on CDN-Transcode Server, you will see the login page and then copy the gotten token to login. 
 
 ### Setup Kubernetes slaver node (Optional, only VCA2 needed)
+You may need to setup the kubele proxy on VCA2. Below is an example to directly use the host proxy as the kubelet proxy.
+```shell
+mkdir -p /etc/systemd/system/kubelet.service.d/
+printf "[Service]\nEnvironment=\"HTTPS_PROXY=$https_proxy\" \"NO_PROXY=$no_proxy\"\n" | sudo tee /etc/systemd/system/kubelet.service.d/proxy.conf
+systemctl daemon-reload
+systemctl restart kubelet
+```
 On VCA2, run below command to setup Kubernetes slaver node(treat VCA2 as Kubernetes slaver node by default):
 ```shell
 $ scripts/Kubernetes_setup_ubuntu_node.sh
