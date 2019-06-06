@@ -72,7 +72,8 @@ $ script/nfs_setup_ubuntu.sh
 ```
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
-- If you have VCA2, make sure NFS server is active on VCA2
+- If there is a VCA2, make sure NFS server is active on VCA2
+- This script must be run as root.
 
 ### Remove the Kubernetes environment
 On CDN-Transcode Server and VCA2, run below command to remove Kubernetes:
