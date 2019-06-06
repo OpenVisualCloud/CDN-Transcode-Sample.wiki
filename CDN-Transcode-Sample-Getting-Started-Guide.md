@@ -89,14 +89,14 @@ ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail
 ### Auto deployment using docker swarm
   For details, please refer to [Deploy on Xeon E5 using docker swarm](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-using-docker-swarm)
 ### Auto deployment using kubernetes
-  1. Setup kubernetes environment  
-     For details, please refer to [Setup Kubernetes environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-environment)
-  2. Auto deployment using kubernetes on E3  
-     For details, please refer to [Deploy on Xeon E3 with Gen GFX server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E3-with-Gen-GFX-using-Kubernetes)
-  3. Auto deployment using kubernetes on E5  
-     For details, please refer to [Deploy on Xeon E5 server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-server-using-Kubernetes)
-  4. Auto deployment using kubernetes on VCA2  
-     For details, please refer to [Deploy on VCA2 using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-VCA2-using-Kubernetes)
+1. Setup kubernetes environment  
+   For details, please refer to [Setup Kubernetes environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-environment)
+2. Auto deployment using kubernetes on E3  
+   For details, please refer to [Deploy on Xeon E3 with Gen GFX server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E3-with-Gen-GFX-using-Kubernetes)
+3. Auto deployment using kubernetes on E5  
+   For details, please refer to [Deploy on Xeon E5 server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-server-using-Kubernetes)
+4. Auto deployment using kubernetes on VCA2  
+   For details, please refer to [Deploy on VCA2 using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-VCA2-using-Kubernetes)
 
 ## Manual deployment
 The manual deployment give an example to users who want to use this sample as a base to build up more complicated CDN transcode solution. For details, please refer to [Manual Deploy](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Manual-Deploy)
