@@ -1,5 +1,5 @@
 # Kubernetes Deployment on E3
-## Enable Intel GPU for k8s
+## Enable Intel GPU for kubernetes
 ### Verify kubelet socket exists in /var/lib/kubelet/device-plugins/ directory
 ```shell
 $ ls /var/lib/kubelet/device-plugins/kubelet.sock
