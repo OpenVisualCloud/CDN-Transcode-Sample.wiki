@@ -19,7 +19,7 @@ $ kubectl proxy
 $ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}') | grep token: | awk '{print $2}'
 ```
 ####  Access dashboard page by web browser
-Visit http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/ using any web browser on CDN-Transcode Server, you will see the login page and then copy the gotten token to login. 
+Visit https://\<CDN-Transcode Server IP address\>:8080 using any web browser on CDN-Transcode Server, you will see the login page and then copy the gotten token to login. 
 
 ### Setup Kubernetes slaver node (Optional, only VCA2 needed)
 On VCA2, run below command to setup Kubernetes slaver node(treat VCA2 as Kubernetes slaver node by default):
