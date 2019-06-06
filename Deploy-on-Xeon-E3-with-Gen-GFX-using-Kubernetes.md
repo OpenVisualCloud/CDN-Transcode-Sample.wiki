@@ -5,25 +5,10 @@
 $ ls /var/lib/kubelet/device-plugins/kubelet.sock
 /var/lib/kubelet/device-plugins/kubelet.sock
 ```
-### Set up Go environment
-```shell
-$ wget https://dl.google.com/go/go1.11.2.linux-amd64.tar.gz
-$ tar -C /usr/local -xzf go1.11.2.linux-amd64.tar.gz
-$ export PATH=$PATH:/usr/local/go/bin
-$ go version
-go version go1.11.2 linux/amd64
-```
-### Get source code
-```shell
-$ mkdir -p /usr/local/go/src/github.com/intel
-$ cd /usr/local/go/src/github.com/intel
-$ git clone https://github.com/intel/intel-device-plugins-for-kubernetes.git
-```
 ### Build and run intel gpu plugin
 ```shell
-$ cd intel-device-plugins-for-kubernetes
-$ make
-$./cmd/gpu_plugin/gpu_plugin
+$ script/enable_gpu_plugin.sh
+$ /usr/local/go/src/github.com/intel/intel-device-plugins-for-kubernetes/cmd/gpu_plugin/gpu_plugin
 GPU device plugin started
 Start server for i915 at: /var/lib/kubelet/device-plugins/gpu.intel.com-i915.sock
 Device plugin for i915 registered
@@ -33,6 +18,7 @@ Device plugin for i915 registered
 $ kubectl describe node | grep gpu.intel.com
 gpu.intel.com/i915:  1
 gpu.intel.com/i915:  1
+ gpu.intel.com/i915  0          0
 ```
 ## Start CDN transcode service
 ```shell
