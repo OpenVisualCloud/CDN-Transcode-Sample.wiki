@@ -13,6 +13,8 @@ GPU device plugin started
 Start server for i915 at: /var/lib/kubelet/device-plugins/gpu.intel.com-i915.sock
 Device plugin for i915 registered
 ```
+**Note**: This script must be run as root.
+
 ### Verify GPU device plugin is registered
 ```shell
 $ kubectl describe node | grep gpu.intel.com
