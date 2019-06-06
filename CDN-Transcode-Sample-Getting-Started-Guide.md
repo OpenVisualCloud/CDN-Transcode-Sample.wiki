@@ -79,12 +79,12 @@ The auto deploy supports both docker swarm and kubernetes. The auto deploy will 
 ```
 ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail,scale=640:360" -frames:v 1 -y <CDN-Transcode-Sample>/volume/video/archive/<clip_name>.png
 ```
-### Auto deployment using docker swarm
+- Auto deployment using docker swarm
 Please refer to [How to deploy CDN Transcode Sample using docker swarm on E5](doc/How to deploy CDN Transcode Sample using docker swarm on E5.md)
-### Auto deployment using kubernetes
-#### Setup kubernetes environment
+- Auto deployment using kubernetes
+- Setup kubernetes environment
 Please refer to [How to setup Kubernetes environment](doc/How to setup Kubernetes environment.md)
-#### Auto deployment using kubernetes on E3
+- Auto deployment using kubernetes on E3
 Please refer to [How to deploy CDN Transcode Sample using Kubernetes on E3](doc/How to deploy CDN Transcode Sample using Kubernetes on E3.md)
 #### Auto deployment using kubernetes on E5
 Please refer to [How to deploy CDN Transcode Sample using Kubernetes on E5](doc/How to deploy CDN Transcode Sample using Kubernetes on E5.md)
