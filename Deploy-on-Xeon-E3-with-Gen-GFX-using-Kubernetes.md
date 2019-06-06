@@ -1,4 +1,4 @@
-# Kubernetes Deployment on Xeon E3 with Gen GFX
+# Kubernetes deployment on Xeon E3 with Gen GFX
 ## Enable Intel GPU for kubernetes
 ### Verify kubelet socket exists in /var/lib/kubelet/device-plugins/ directory
 ```shell
