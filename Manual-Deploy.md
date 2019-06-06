@@ -16,14 +16,8 @@ In this guide we use a very simple topology diagram to showcase the interconnect
 
 ```
 
-## Config CDN-Transcode Server
-Run below command on CDN-Transcode Server to create docker network:
-```
-docker network create -d bridge --subnet 192.168.31.0/24 --gateway 192.168.31.1 my_bridge
-```
-
 ## Config Streaming Server
-Add below Nginx configuration section into nginx.conf (may be /etc/nginx/nginx.conf) on streaming server, then copy video clips to the path defined in the configuration. E.g: /var/www/clips is used in this sample.
+Add below Nginx configuration section into nginx.conf (may be /etc/nginx/nginx.conf) on streaming server, then copy video clips to the path defined in the configuration and start nginx service. E.g: /var/www/clips is used in this sample.
 ```
 rtmp {
     server {
@@ -45,6 +39,12 @@ http {
         }
     }
 }
+```
+
+## Config CDN-Transcode Server
+Run below command on CDN-Transcode Server to create docker network:
+```
+docker network create -d bridge --subnet 192.168.31.0/24 --gateway 192.168.31.1 my_bridge
 ```
 
 ## Start CDN transcode service
@@ -82,7 +82,7 @@ docker run -it -p 443:8080 --network=my_bridge --ip 192.168.31.35 --name cdn-ser
 ```
 
 ### Start live transcode service
-Run below commands on live transcode docker instance to show one 1:4 channels of live transcode. It supports 1 channel of H264 decode, 2 channels of SVT-HEVC encode and 2 channels of x264 encode. **Note**: you need to replace the IP address below with the actual Streaming Server IP address in your setup.
+Run below commands on live transcode docker instance to show one 1:4 channels of live transcode. It supports 1 channel of H264 decode, 2 channels of SVT-HEVC encode and 2 channels of x264 encode. **Note**: If there is a Streaming Server, you need to replace the IP address below with the actual Streaming Server IP address in your setup. If not, please replace the inputRTMP stream with local stream "/var/www/archive/bbb_sunflower_1080p_30fps_normal.mp4"
 ```
 ffmpeg -i rtmp://10.67.117.70/live/bbb_sunflower_1080p_30fps_normal \
  -vf scale=2560:1440 -c:v libsvt_hevc -b:v 15M -f flv \
