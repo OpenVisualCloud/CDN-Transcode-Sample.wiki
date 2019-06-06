@@ -1,7 +1,7 @@
 # Setup Kubernetes environment
 ## On ubuntu (currently only support ubuntu) 
 ###  Setup Kubernetes master node
-You may need to setup the kubelet proxy on CDN-Transcode Server. Below is an example to directly use the host proxy as the kubelet proxy.
+You may need to setup the kubelet proxy on one machine. Below is an example to directly use the host proxy as the kubelet proxy.
 ```shell
 mkdir -p /etc/systemd/system/kubelet.service.d/
 printf "[Service]\nEnvironment=\"HTTPS_PROXY=$https_proxy\" \"NO_PROXY=$no_proxy\"\n" | sudo tee /etc/systemd/system/kubelet.service.d/proxy.conf
@@ -10,14 +10,14 @@ systemctl restart kubelet
 ```
 **Note**: These commands must be run as root.
 
-On CDN-Transcode Server, run below command to setup Kubernetes master node(treat CDN-Trancode-Server as Kubernetes master node by default):
+On this machine, run below command to setup Kubernetes master node(treat this machine as Kubernetes master node by default):
 ```shell
 $ script/Kubernetes_setup_ubuntu_master.sh
 ```
-**Note**: This script must be run as root. If there is a VCA2, please copy the Kubernetes join command from console output.
+**Note**: This script must be run as root. If there are two or more machines, please copy the Kubernetes join command from console output.
 
 #### Start Kubernetes dashboard
-On CDN-Transcode Server, run below command to start Kubernetes dashboard:
+On Kubernetes master node, run below command to start Kubernetes dashboard:
 ```shell
 $ cd deployment/kubernetes/dashboard
 $ ./start_dashboard.sh
@@ -25,7 +25,7 @@ $ ./start_dashboard.sh
 **Note**: This script must be run as root.
 
 #### Get admin-user's token
-On CDN-Transcode Server, run below command to get the token
+On Kubernetes master node, run below command to get the token
 ```shell
 $ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}') | grep token: | awk '{print $2}'
 ```
@@ -44,20 +44,20 @@ systemctl restart kubelet
 ```
 **Note**: These commands must be run as root.
 
-On these others machines, run below command to setup Kubernetes slaver node(treat these others machines as Kubernetes slaver node by default):
+On these others machines, run below command to setup Kubernetes slaver nodes(treat these others machines as Kubernetes slaver nodes by default):
 ```shell
 $ script/Kubernetes_setup_ubuntu_node.sh
 ```
 **Note**: This script must be run as root.
 
 #### Join Kubernetes slaver node
-On these others machines, run gotten Kubernetes join command to join Kubernetes slaver node.
+On these others machines, run gotten Kubernetes join command to join Kubernetes slaver nodes.
 Note:
 - If occured error about hostname, Please according to the error message to modify the hostname.
 - Set correct DNS at /etc/resolv.conf
 
 ### Check Kubernetes status
-On CDN-Transcode Server, run below command to check Kubernetes status whether they are all ready:
+On Kubernetes master node, run below command to check Kubernetes status whether they are all ready:
 ```shell
 $ kubectl get nodes
 NAME                  STATUS   ROLES    AGE     VERSION
@@ -65,14 +65,14 @@ master-node-hostname  Ready    master   6d21h   v1.14.1
 slaver-node-hostname  Ready    <none>   6d21h   v1.14.1 (Optional, only VCA2 needed)
 ```
 
-### Setup NFS environment (Make sure CDN-Transcode-Sample source code is downloaded and built on machine)
-On CDN-Transcode Server, run below command to setup NFS:
+### Setup NFS environment (Make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes master node)
+On Kubernetes master node, run below command to setup NFS:
 ```shell
 $ script/nfs_setup_ubuntu.sh
 ```
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
-- If there is a VCA2, make sure NFS server is active on VCA2
+- If there are two or more machines, make sure NFS server is active on these Kubernetes slaver nodes
 - This script must be run as root.
 
 ### Remove the Kubernetes environment
