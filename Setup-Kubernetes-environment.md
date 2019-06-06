@@ -73,7 +73,7 @@ $ script/nfs_setup_ubuntu.sh
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
 - If there are two or more machines, make sure NFS server is active on these Kubernetes slaver nodes
-- If there are two or more machines, Make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes slave nodes
+- If there are two or more machines, make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes slave nodes
 - This script must be run as root.
 
 ### Remove the Kubernetes environment
