@@ -42,7 +42,7 @@ $ script/Kubernetes_setup_ubuntu_node.sh
 ```
 #### Join Kubernetes slaver node
 On VCA2, run gotten Kubernetes join command to join Kubernetes slaver node:
-Notice:
+Note:
 - If occured error about hostname, Please according to the error message to modify the hostname.
 - Set correct DNS at /etc/resolv.conf
 
@@ -55,11 +55,14 @@ master-node-hostname  Ready    master   6d21h   v1.14.1
 slaver-node-hostname  Ready    <none>   6d21h   v1.14.1 (Optional, only VCA2 needed)
 ```
 ### Setup NFS environment (Make sure CDN-Transcode-Sample source code is downloaded and built on machine)
-If you have VCA2, run below command on CDN-Transcode Server and VCA2:
+On CDN-Transcode Server, run below command to setup NFS:
 ```shell
 $ script/nfs_setup_ubuntu.sh
 ```
-Note: Please select "keep the local version currently installed" when pop up the configuration text-box
+Note: 
+- Please select "keep the local version currently installed" when install nfs-kernel-server
+- If you have VCA2, make sure NFS server is active on VCA2
+
 ### Remove the Kubernetes environment
 On CDN-Transcode Server and VCA2, run below command to remove Kubernetes:
 ```shell
