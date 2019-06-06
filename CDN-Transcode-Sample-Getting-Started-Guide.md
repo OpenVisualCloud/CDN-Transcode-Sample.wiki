@@ -38,7 +38,7 @@ script/install_dependency.sh
 ```
 **Note**: This script must be run as root.
 
-- Setup docker network proxy
+- Setup docker network proxy  
 You may need to setup the docker proxy on CDN-Transcode Server. Below is an example to directly use the host proxy as the docker proxy.
 ```
 sudo mkdir -p /etc/systemd/system/docker.service.d
