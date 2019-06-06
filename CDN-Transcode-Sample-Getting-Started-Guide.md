@@ -3,7 +3,7 @@
    * [CDN Transcode Sample Getting Started Guide](#cdn-transcode-sample-getting-started-guide)
    * [Prerequisites](#prerequisites)
       * [Setup CDN-Transcode Server](#setup-cdn-transcode-server)
-      * [Setup Streaming Server \(Optional\)](#setup-streaming-server-Optional)
+      * [Setup Streaming Server \(Optional\)](#setup-streaming-server-optional)
       * [Setup Client](#setup-client)
    * [Build](#build)
    * [Deploy](#deploy)
@@ -36,6 +36,7 @@ Below is the basic block diagram for the sample setup:
 ```
 script/install_dependency.sh
 ```
+**Note**: This script must be run as root.
 
 - Setup docker network proxy
 You may need to setup the docker proxy on CDN-Transcode Server. Below is an example to directly use the host proxy as the docker proxy.
@@ -53,9 +54,15 @@ As mentioned above, Streaing Server is not a must, you can skip this section if 
 ```sh
 sudo apt-get install -y ffmpeg
 ```
-- Install Nginx
+- Install Nginx and Nginx Rtmp Module
 ```
-sudo apt-get install -y nginx
+git clone https://github.com/arut/nginx-rtmp-module.git
+
+wget http://nginx.org/download/nginx-1.14.2.tar.gz
+tar -xvzf nginx-1.14.2.tar.gz
+cd nginx-1.14.2
+./configure --prefix=/usr/local/nginx --conf-path=/etc/nginx/nginx.conf --add-module=/path/to/nginx-rtmp-module
+make && sudo make install
 ```
 
 ## Setup Client
@@ -80,16 +87,16 @@ The auto deploy supports both docker swarm and kubernetes. The auto deploy will 
 ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail,scale=640:360" -frames:v 1 -y <CDN-Transcode-Sample>/volume/video/archive/<clip_name>.png
 ```
 - Auto deployment using docker swarm
-Please refer to [How to deploy CDN Transcode Sample using docker swarm on E5](doc/How to deploy CDN Transcode Sample using docker swarm on E5.md)
+  For details, Please refer to [Deploy on Xeon E5 using docker swarm]
 - Auto deployment using kubernetes
-- Setup kubernetes environment
-Please refer to [How to setup Kubernetes environment](doc/How to setup Kubernetes environment.md)
-- Auto deployment using kubernetes on E3
-Please refer to [How to deploy CDN Transcode Sample using Kubernetes on E3](doc/How to deploy CDN Transcode Sample using Kubernetes on E3.md)
-#### Auto deployment using kubernetes on E5
-Please refer to [How to deploy CDN Transcode Sample using Kubernetes on E5](doc/How to deploy CDN Transcode Sample using Kubernetes on E5.md)
-#### Auto deployment using kubernetes on VCA2
-Please refer to [How to deploy CDN Transcode Sample using Kubernetes on VCA2](doc/How to deploy CDN Transcode Sample using Kubernetes on VCA2.md)
+  1. Setup kubernetes environment
+     For details, Please refer to [Setup Kubernetes environment]
+  2. Auto deployment using kubernetes on E3
+     For details, Please refer to [Deploy on Xeon E3 with Gen GFX server using Kubernetes]
+  3. Auto deployment using kubernetes on E5
+     For details, Please refer to [Deploy on Xeon E5 server using Kubernetes]
+  4. Auto deployment using kubernetes on VCA2
+     For details, Please refer to [Deploy on VCA2 using Kubernetes]
 
 ## Manual deployment
-The manual deployment give an example to users who want to use this sample as a base to build up more complicated CDN transcode solution. please refer to [How to deploy CDN Transcode Sample by manual](doc/How to deploy CDN Transcode Sample by manual.md)
+The manual deployment give an example to users who want to use this sample as a base to build up more complicated CDN transcode solution. For details, please refer to [Manual Deploy]
