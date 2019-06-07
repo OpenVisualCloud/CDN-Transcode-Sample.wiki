@@ -4,6 +4,8 @@
 $ cd build
 $ make start_kubernetes
 ```
+**Note**: This command must be run as root.
+
 ## Playback
 ### Web browser playback
 Visit https://\<CDN-Transcode Server IP address\>/ using any web browser, you will see the playlist and then click any of the streams in the playlist to playback.
