@@ -9,7 +9,7 @@
    * [Deploy](#deploy)
       * [Auto deployment](#auto-deployment)  
             * [Auto deployment using docker swarm/compose](#auto-deployment-using-docker-swarm/compose)  
-            * [Auto deployment using kubernetes](#auto-deployment-using-kubernetes)  
+            * [Auto deployment using Kubernetes](#auto-deployment-using-Kubernetes)  
       * [Manual deployment](#manual-deployment)
 
 
