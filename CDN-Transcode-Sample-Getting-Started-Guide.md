@@ -34,7 +34,7 @@ Below is the basic block diagram for the sample setup:
 - Install Ubuntu 18.04/CentOS 7.6 on CDN-Transcode Server, and configure the IP address & proxy properlly.
 - Install the third-party dependency Libraries and tools.
 ```
-script/install_dependency.sh
+sudo script/install_dependency.sh
 ```
 **Note**: This script must be run as root.
 
