@@ -46,7 +46,9 @@ On these others machines, run below command to setup Kubernetes slaver nodes(tre
 ```shell
 $ script/Kubernetes_setup_ubuntu_node.sh
 ```
-**Note**: This script must be run as root.
+**Note**: 
+- This script must be run as root.
+- If there are two or more machines, make sure CDN-Transcode-Sample source code is downloaded and built on all Kubernetes slave nodes
 
 #### Join Kubernetes slaver node
 On these others machines, run gotten Kubernetes join command to join Kubernetes slaver nodes.
@@ -70,11 +72,10 @@ $ script/nfs_setup_ubuntu.sh
 ```
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
-- If there are two or more machines, make sure NFS server is active on these Kubernetes slaver nodes
+- If there are two or more machines, make sure NFS server is active on these Kubernetes slaver nodes. If it is inactive please run belows command on all Kubernetes slave nodes
 ```shell
 $ apt-get install nfs-kernel-server
 ```
-- If there are two or more machines, make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes slave nodes
 - This script must be run as root.
 
 ### Remove the Kubernetes environment
