@@ -60,7 +60,7 @@ On Kubernetes master node, run below command to check Kubernetes status whether 
 $ kubectl get nodes
 NAME                  STATUS   ROLES    AGE     VERSION
 master-node-hostname  Ready    master   6d21h   v1.14.1
-slaver-node-hostname  Ready    <none>   6d21h   v1.14.1 (Optional, only VCA2 needed)
+slaver-node-hostname  Ready    <none>   6d21h   v1.14.1 (Optional, only for two or more machines)
 ```
 
 ### Setup NFS environment (Make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes master node)
@@ -71,6 +71,9 @@ $ script/nfs_setup_ubuntu.sh
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
 - If there are two or more machines, make sure NFS server is active on these Kubernetes slaver nodes
+```shell
+$ apt-get install nfs-kernel-server
+```
 - If there are two or more machines, make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes slave nodes
 - This script must be run as root.
 
