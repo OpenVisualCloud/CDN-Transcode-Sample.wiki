@@ -27,7 +27,9 @@ gpu.intel.com/i915:  1
 $ cd build
 $ make start_kubernetes
 ```
-**Note**: This command must be run as root.
+**Note**:
+- This command must be run as root.
+- Make sure Kubenetes is built successfully on all the nodes.
 
 ## Playback
 ### Web browser playback
