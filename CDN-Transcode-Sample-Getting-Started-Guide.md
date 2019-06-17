@@ -20,7 +20,7 @@ The sample provides two kinds of services - `live streaming` and `VOD`, and this
 
 # Architecture
 
-<IMG src="volume/html/image/CDN-Transcode-Sample-Arch.png" height="450">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/master/volume/html/image/CDN-Transcode-Sample-Arch.png" height="450">
 
 The client player is based on dash.js, hls.js and VLC.
 
