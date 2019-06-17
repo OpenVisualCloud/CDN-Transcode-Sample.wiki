@@ -108,7 +108,7 @@ ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail
   For details, please refer to [Deploy on Xeon E5 using docker swarm](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-using-docker-swarm)
 ### Auto deployment using Kubernetes
 1. Setup kubernetes environment 
-   For details, please refer to [Setup Kubernetes environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-environment)
+   For details, please refer to [Setup Kubernetes environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-environment)  
 **Note**: If you have setup kubernetes environment, please skip this step.
 2. Auto deployment on your own platform
    * Auto deployment using kubernetes on E3  
