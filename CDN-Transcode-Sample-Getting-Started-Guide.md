@@ -111,11 +111,11 @@ ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail
    For details, please refer to [Setup Kubernetes environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-environment)
 **Note**: If you have setup kubernetes environment, please skip this step.
 2. Auto deployment on your own platform
-  - Auto deployment using kubernetes on E3  
+   * Auto deployment using kubernetes on E3  
    For details, please refer to [Deploy on Xeon E3 with Gen GFX server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E3-with-Gen-GFX-using-Kubernetes)
-  - Auto deployment using kubernetes on E5  
+   * Auto deployment using kubernetes on E5  
    For details, please refer to [Deploy on Xeon E5 server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-server-using-Kubernetes)
-  - Auto deployment using kubernetes on VCA2  
+   * Auto deployment using kubernetes on VCA2  
    For details, please refer to [Deploy on VCA2 using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-VCA2-using-Kubernetes)
 
 ## Manual deployment
