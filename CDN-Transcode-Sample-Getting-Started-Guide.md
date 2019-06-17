@@ -19,6 +19,7 @@ This document describes how to run the CDN Transcode Sample step by step. Please
 The sample provides two kinds of services - `live streaming` and `VOD`, and this guide just shows how to use the services in a simplest and typical way which can be scaled out to more complex environment. E.g.: in this guide, the docker images for transcoder server and cdn edge server are hosted on the same physical server. In real case, they can be hosted on different servers located in different places in the CDN network.
 
 # Architecture
+The sample implements a server-side CDN system, which features on-demand video transcoding and streaming.
 
 <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/master/volume/html/image/CDN-Transcode-Sample-Arch.png" height="450">
 
