@@ -1,5 +1,5 @@
 # Setup Kubernetes environment
-## On ubuntu (currently only support ubuntu) 
+## On Ubuntu 18.04 and CentOS 7.6
 ###  Setup Kubernetes master node
 You may need to setup the kubelet proxy on one machine. Below is an example to directly use the host proxy as the kubelet proxy.
 ```shell
@@ -10,7 +10,7 @@ printf "[Service]\nEnvironment=\"HTTPS_PROXY=$https_proxy\" \"NO_PROXY=$no_proxy
 
 On this machine, run below command to setup Kubernetes master node(treat this machine as Kubernetes master node by default):
 ```shell
-$ script/Kubernetes_setup_ubuntu_master.sh
+$ script/Kubernetes_setup_master.sh
 ```
 **Note**: This script must be run as root. If there are two or more machines, please copy the Kubernetes join command from console output.
 
@@ -44,7 +44,7 @@ systemctl restart kubelet
 
 On these others machines, run below command to setup Kubernetes slaver nodes(treat these others machines as Kubernetes slaver nodes by default):
 ```shell
-$ script/Kubernetes_setup_ubuntu_node.sh
+$ script/Kubernetes_setup_node.sh
 ```
 **Note**: 
 - This script must be run as root.
@@ -68,7 +68,7 @@ slaver-node-hostname  Ready    <none>   6d21h   v1.14.1 (Optional, only for two 
 ### Setup NFS environment (Make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes master node)
 On Kubernetes master node, run below command to setup NFS:
 ```shell
-$ script/nfs_setup_ubuntu.sh
+$ script/nfs_setup.sh
 ```
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
@@ -81,6 +81,6 @@ $ apt-get install nfs-kernel-server
 ### Remove the Kubernetes environment
 On all machines, run below command to remove Kubernetes:
 ```shell
-$ script/Kubernetes_remove_ubuntu.sh
+$ script/Kubernetes_remove.sh
 ```
 **Note**: This script must be run as root.
