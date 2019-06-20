@@ -101,10 +101,8 @@ The sample supports both auto deployment and manual deployment. The auto deploym
 ## Auto deployment
 The auto deploy supports both docker swarm and kubernetes. The auto deploy will deploy the live streaming and VOD services automatically using a default video stream "big buck bunny" as an example. To simply the setup, the original source video content are local content but not streamed from the RTMP streaming server.
 
-**Note**: If you want to use other video clips to try the auto deployment, you can simply visit https://<CDN-Transcode Server IP address>/ using web browser, you will see the guest button at the top right-hand corner, then click and choose upload option. It's recommended to use .mp4 video clip files.
-```
-ffmpeg -i <CDN-Transcode-Sample>/volume/video/archive/<clip_name> -vf "thumbnail,scale=640:360" -frames:v 1 -y <CDN-Transcode-Sample>/volume/video/archive/<clip_name>.png
-```
+**Note**: If you want to use other video clips to try the auto deployment, you can simply visit https://\<CDN-Transcode Server IP address\>/ using web browser, click the guest button at the top right-hand corner and then choose upload option. It's recommended to use .mp4 video clip files.
+
 ### Auto deployment using docker swarm
   For details, please refer to [Deploy on Xeon E5 using docker swarm](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-using-docker-swarm)
 ### Auto deployment using Kubernetes
