@@ -76,7 +76,7 @@ $ ./nfs_setup.sh
   On Ubuntu 18.04
 ```shell
 $ apt-get install nfs-common
-```
+```  
 
   On CentOS 7.6
 ```shell
