@@ -77,8 +77,7 @@ $ ./nfs_setup.sh
 ```shell
 $ apt-get install nfs-common
 ```  
-
-   On CentOS 7.6
+  On CentOS 7.6
 ```shell
 $ yum install -y rpcbind nfs-utils
 $ systemctl start rpcbind
