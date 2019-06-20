@@ -72,13 +72,12 @@ $ ./nfs_setup.sh
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
 - If there are two or more machines, make sure NFS server is active on these Kubernetes slaver nodes. If it is inactive please run belows command on all Kubernetes slave nodes  
-
-  On Ubuntu 18.04
 ```shell
+On Ubuntu 18.04
 $ apt-get install nfs-common
 ```  
-  On CentOS 7.6
 ```shell
+On CentOS 7.6
 $ yum install -y rpcbind nfs-utils
 $ systemctl start rpcbind
 ```
