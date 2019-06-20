@@ -66,7 +66,8 @@ slaver-node-hostname  Ready    <none>   6d21h   v1.14.1 (Optional, only for two 
 ### Setup NFS environment (Make sure CDN-Transcode-Sample source code is downloaded and built on Kubernetes master node)
 On Kubernetes master node, run below command to setup NFS:
 ```shell
-$ script/nfs_setup.sh
+$ cd script
+$ ./nfs_setup.sh
 ```
 **Note**: 
 - Please select "keep the local version currently installed" when install nfs-kernel-server
