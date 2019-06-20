@@ -37,8 +37,6 @@ You may need to setup the kubelet proxy on these others machines. Below is an ex
 ```shell
 mkdir -p /etc/systemd/system/kubelet.service.d/
 printf "[Service]\nEnvironment=\"HTTPS_PROXY=$https_proxy\" \"NO_PROXY=$no_proxy\"\n" | sudo tee /etc/systemd/system/kubelet.service.d/proxy.conf
-systemctl daemon-reload
-systemctl restart kubelet
 ```
 **Note**: These commands must be run as root.
 
