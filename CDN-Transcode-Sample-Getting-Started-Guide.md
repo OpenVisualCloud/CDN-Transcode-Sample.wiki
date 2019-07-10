@@ -27,13 +27,13 @@ The sample implements a reference server-side transcode system over CDN infrastr
 The workflow of live streaming is as follows:
 - The Live transcode Service receives the video stream locally or over rtmp, decapsulate and demux the flv video, transcode to other codecs/bitrate/resolution, in 1:N manner, which means one input and N output. E.g.: one channel HEVC 4k@60fps, transcoded into one channle AVC 720p@30fps, one channel HEVC 1080p@30fps and one channel HEVC 4k@60fps. The transcoded video streams are then be encapsulated in flv over rtmp, be distributed to the CDN service.
 - The CDN service receives the video streams from the Live transcode Service, and will translate the video streams into HLS/DASH format.
-- The client player starts playback of a video by VLC.
+- The client starts playback the video.
 
 The workflow of VOD is as follows:
-- The client player starts playback of a video by requesting the video manifest file.
+- The client starts playback of a video by requesting the video manifest file.
 - The CDN service checks if the video has been transcoded. If the DASH/HLS segments exist, the CDN service simply returns the manifest (and any subsequent video segments.) Otherwise, the CDN service schedules transcoding of the video in Kafka, a message system shared between the CDN service and the VOD trancode service.
 - The VOD trancode service receives the request and starts transcoding of the video clip.
-- The CDN service returns the resulting DASH/HLS manifest and segments to the client player.
+- The CDN service returns the resulting DASH/HLS manifest and segments to the client.
 
 
 # Prerequisites
