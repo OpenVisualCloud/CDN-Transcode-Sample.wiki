@@ -14,16 +14,14 @@
       * [Manual deployment](#manual-deployment)
 
 
-This document describes how to run the CDN Transcode Sample step by step. Please refer to [reference architecture](CDN_Transcode_Sample_RA.md) to understand the sample reference architecture design and how the sample works.
+This document describes how to run the CDN Transcode Sample step by step. 
 
-The sample provides two kinds of services - `live streaming` and `VOD`, and this guide just shows how to use the services in a simplest and typical way which can be scaled out to more complex environment. E.g.: in this guide, the docker images for transcoder server and cdn edge server are hosted on the same physical server. In real case, they can be hosted on different servers located in different places in the CDN network.
+The sample provides two kinds of services - `live streaming` and `VOD`, and this guide shows how to use the services in a simplest and typical way which can be scaled out to more complex environment. E.g.: in this guide, the docker images for transcoder server and cdn edge server are hosted on the same physical server. In real case, they can be hosted on different servers located in different places in the CDN network.
 
 # Architecture
-The sample implements a server-side CDN system, which features on-demand video transcoding and streaming.
+The sample implements a reference server-side transcode system over CDN infrastructure, which features `live streaming` and `VOD`.
 
 <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/master/volume/html/image/CDN-Transcode-Sample-Arch.png" height="450">
-
-The client player is based on dash.js, hls.js and VLC.
 
 The workflow of VOD is as follows:
 - The client player starts playback of a video by requesting the video manifest file.
