@@ -74,7 +74,12 @@ Run below commands on CDN-Transcode Server to create two vod transcode docker in
 docker run -it --network=my_bridge --ip 192.168.31.33 --name vod-transcode-service-1 -v /var/www/dash:/var/www/dash -v /var/www/hls:/var/www/hls -v <CDN-Transcode-Sample>/volume/video/archive:/var/www/archive ovc_transcode_sw /bin/bash -c '/home/main.py'
 docker run -it --network=my_bridge --ip 192.168.31.34 --name vod-transcode-service-2 -v /var/www/dash:/var/www/dash -v /var/www/hls:/var/www/hls -v <CDN-Transcode-Sample>/volume/video/archive:/var/www/archive ovc_transcode_sw /bin/bash -c '/home/main.py'
 ```
-
+### Start redis docker
+Run below command on CDN-Transcode Server to create redis docker instance:
+```
+docker pull redis
+docker run -it --network=my_bridge --ip 192.168.31.36 --name redis-service redis:latest /bin/bash -c 'redis-server'
+```
 ### Start nginx web service
 Run below command on CDN-Transcode Server to create cdn docker instance:
 ```
