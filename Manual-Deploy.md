@@ -78,7 +78,7 @@ docker run -it --network=my_bridge --ip 192.168.31.34 --name vod-transcode-servi
 Run below command on CDN-Transcode Server to create redis docker instance:
 ```
 docker pull redis
-docker run -it --network=my_bridge --ip 192.168.31.36 --name redis-service redis:latest /bin/bash -c 'redis-server'
+docker run -it --network=my_bridge -p 6379:6379 --ip 192.168.31.36 --name redis-service redis:latest /bin/bash -c 'redis-server'
 ```
 ### Start nginx web service
 Run below command on CDN-Transcode Server to create cdn docker instance:
