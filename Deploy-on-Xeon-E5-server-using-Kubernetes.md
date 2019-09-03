@@ -7,6 +7,7 @@ $ make start_kubernetes
 **Note**:
 - This command must be run as root.
 - Make sure Kubenetes is built successfully on all the nodes.
+- You can choose whether to launch an instances of each module or not by typing yes or no.
 
 ## Playback
 ### Web browser playback
