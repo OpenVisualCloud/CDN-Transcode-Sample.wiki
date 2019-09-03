@@ -22,13 +22,52 @@ $ ./start_dashboard.sh
 ```
 **Note**: This script must be run as root.
 
+
 #### Start Kubernetes EFK
-On Kubernetes master node, run below command to start Kubernetes dashboard:
+On Kubernetes master node, run below command to start Kubernetes EFK:
 ```shell
 $ cd deployment/kubernetes/logging
 $ ./start_efk.sh
 ```
-**Note**: This script must be run as root.
+**Note**: This script must be run as root
+##### EFK Deployment
+Using Web-browser to access IP:Port/api/v1/namespaces/kube-system/services/kibana-logging/proxy/,login Kibana
+
+1. View logs: Management --> Create index pattern --> Discover 
+
+> Select the "Management" in the left menu bar，click "Index patterns" button，start creating index patterns  
+
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/menu.png" height="300" />
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/index_pattern.png" height="300"/>
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/timestamp.png" height="300"/>
+
+> Select the "Discover" in the left menu bar,examine the logs  
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/logs.png" height="350">  
+
+***
+2. Save logs: Discover --> Save --> Share
+> On discover page，click "Save" button to save logs and choose "Share" button to create report
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/save.png" height="150" />
+
+> You can download logs from Management > Kibana > Reporting
+
+***
+3. Create visualization：Visualize --> Create new visualization --> Area --> Source
+> Select the "Visualize" in the menu bar，start creating your visualization
+> Click 'Area'，choose a source,configuration of coordinate axis parameters and running，create visualization success
+
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/visualization.png" height="100">
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/choose_source.png" height="100">
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/visua_show.png" height="300">  
+
+***
+4. Elasticsearch 
+> You can use "Dev Tools" to interacting with ES
+<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/es.png" height="150"> 
+
+
+
+
 
 #### Get admin-user's token
 On Kubernetes master node, run below command to get the token
