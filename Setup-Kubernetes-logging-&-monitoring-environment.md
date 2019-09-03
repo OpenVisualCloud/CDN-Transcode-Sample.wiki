@@ -30,6 +30,7 @@ Using Web-browser to access http://<CDN-Transcode Server IP address>:8081/api/v1
 > Select the "Discover" in the left menu bar, see the logs. 
 <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/logs.png" height="350">  
 
+> Select the "+ Add filter" 
 ***
 #### 2. Save logs: Discover --> Save --> Share
 > On discover page, click "Save" button to save logs and choose "Share" button to create report.
