@@ -11,11 +11,13 @@ Use Web-browser access IP:Port/api/v1/namespaces/kube-system/services/kibana-log
 > Select the Management in the left menu bar，Click on the Index patterns button，Start creating index patterns
 
 <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/menu.png" height="450">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/logstash.png" height="200">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/timestamp.png" height="200">
 
 `picture`
 
 Select the Discover in the left menu bar,examine the logs;
-
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/logs.png" height="450">
 `picture`
 
 2. Save logs: Discover --> Save --> Share
