@@ -6,7 +6,7 @@ $ ./start_efk.sh
 ```
 **Note**: This script must be run as root
 
-### Monitoring Environment
+### Monitoring Environment ( EFK )
 Using Web-browser to access IP:Port/api/v1/namespaces/kube-system/services/kibana-logging/proxy/,login Kibana
 
 #### 1. View logs: Management --> Create index pattern --> Discover 
