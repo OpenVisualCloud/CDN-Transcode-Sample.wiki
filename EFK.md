@@ -1,0 +1,38 @@
+#### Start Kubernetes EFK
+On Kubernetes master node, run below command to start Kubernetes EFK:
+```shell
+$ cd deployment/kubernetes/logging
+$ ./start_efk.sh
+```
+**Note**: This script must be run as root.
+##### EFK Deployment
+Use Web-browser access IP:Port/api/v1/namespaces/kube-system/services/kibana-logging/proxy/,sign in Kibana.
+1. View logs: Management --> Create index pattern --> Discover 
+> Select the Management in the left menu bar，Click on the Index patterns button，Start creating index patterns
+
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/master/volume/html/image/menu.png" height="450">
+
+`picture`
+
+Select the Discover in the left menu bar,examine the logs;
+
+`picture`
+
+2. Save logs: Discover --> Save --> Share
+> On discover page，click save button to save logs, and choose share button to create report.
+
+ `picture`
+
+> you can download from Management > Kibana > Reporting.
+
+3. Create visualization
+> Select the visualize in the menu bar，Start creating your visualization.
+> Click 'Area'，Choose a source,Configuration of coordinate axis parameters and runing，creating visualization success.
+
+ `picture`
+
+4. Elasticsearch 
+> You can use 'Dev Tools' to interacting with ES
+
+ `picture`
+
