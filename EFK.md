@@ -10,9 +10,7 @@ Use Web-browser access IP:Port/api/v1/namespaces/kube-system/services/kibana-log
 1. View logs: Management --> Create index pattern --> Discover 
 > Select the Management in the left menu bar，Click on the Index patterns button，Start creating index patterns
 
-<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/menu.png" height="450">
-<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/logstash.png" height="200">
-<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/timestamp.png" height="200">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/menu.png" height="450"><IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/logstash.png" height="200"><IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/timestamp.png" height="200">
 
 `picture`
 
