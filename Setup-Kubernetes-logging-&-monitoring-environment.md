@@ -2,7 +2,7 @@
 On Kubernetes master node, run below command to start Kubernetes logging:
 ```shell
 $ cd deployment/kubernetes/logging
-$ ./start_efk.sh
+$ ./start_EFK.sh
 ```
 **Note**: This script must be run as root
 
