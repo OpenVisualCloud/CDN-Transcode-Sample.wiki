@@ -37,17 +37,17 @@ Using Web-browser to access IP:Port/api/v1/namespaces/kube-system/services/kiban
 
 > Select the "Management" in the left menu bar，click "Index patterns" button，start creating index patterns  
 
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/menu.png" height="300" />
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/index_pattern.png" height="300"/>
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/timestamp.png" height="300"/>
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/menu.png" height="300" />
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/index_pattern.png" height="300"/>
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/timestamp.png" height="300"/>
 
 > Select the "Discover" in the left menu bar,examine the logs  
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/logs.png" height="350">  
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/logs.png" height="350">  
 
 ***
 2. Save logs: Discover --> Save --> Share
 > On discover page，click "Save" button to save logs and choose "Share" button to create report
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/save.png" height="150" />
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/save.png" height="150" />
 
 > You can download logs from Management > Kibana > Reporting
 
@@ -56,14 +56,14 @@ Using Web-browser to access IP:Port/api/v1/namespaces/kube-system/services/kiban
 > Select the "Visualize" in the menu bar，start creating your visualization
 > Click 'Area'，choose a source,configuration of coordinate axis parameters and running，create visualization success
 
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/visualization.png" height="100">
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/choose_source.png" height="100">
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/visua_show.png" height="300">  
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/visualization.png" height="100">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/choose_source.png" height="100">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/visual_show.png" height="300">  
 
 ***
 4. Elasticsearch 
 > You can use "Dev Tools" to interacting with ES
-<IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/es.png" height="150"> 
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/es.png" height="150"> 
 
 ***
 
