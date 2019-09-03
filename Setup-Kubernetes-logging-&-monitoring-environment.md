@@ -1,3 +1,6 @@
+### Introduction
+When running multiple services and applications on a Kubernetes cluster, a centralized, cluster-level logging stack can help you quickly sort through and analyze the heavy volume of log data produced by your Pods. we choosed the one popular centralized logging solution is the Elasticsearch, Fluentd, and Kibana (EFK) stack.
+
 ### Architecture
 <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/Kubernetes-Logging-And-Monitoring-Arch.png" height="450">
 
