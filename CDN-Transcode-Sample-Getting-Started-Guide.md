@@ -109,7 +109,9 @@ The auto deploy supports both docker swarm and kubernetes. The auto deploy will 
 1. Setup kubernetes environment 
    For details, please refer to [Setup Kubernetes environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-environment)  
 **Note**: If you have setup kubernetes environment, please skip this step.
-2. Auto deployment on your own platform
+2. Setup Kubernetes logging & monitoring environment
+   For details, please refer to [Setup Kubernetes logging & monitoring environment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Setup-Kubernetes-logging-&-monitoring-environment)
+3. Auto deployment on your own platform
    * Auto deployment using kubernetes on E3  
    For details, please refer to [Deploy on Xeon E3 with Gen GFX server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E3-with-Gen-GFX-using-Kubernetes)
    * Auto deployment using kubernetes on E5  
