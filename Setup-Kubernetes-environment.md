@@ -64,7 +64,7 @@ Using Web-browser to access IP:Port/api/v1/namespaces/kube-system/services/kiban
 4. Elasticsearch 
 > You can use "Dev Tools" to interacting with ES
 <IMG src="https://github.com/mingwu123123/CDN-Transcode-Sample/blob/dev/volume/html/image/pic/es.png" height="150"> 
-
+***
 
 
 
