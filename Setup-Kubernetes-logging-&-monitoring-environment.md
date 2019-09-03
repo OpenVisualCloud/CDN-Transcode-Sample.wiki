@@ -1,13 +1,15 @@
-### Start Kubernetes Logging
-On Kubernetes master node, run below command to start Kubernetes logging:
+
+
+### Start Kubernetes logging & monitoring 
+On Kubernetes master node, run below command to start Kubernetes logging & monitoring:
 ```shell
-$ cd deployment/kubernetes/logging
+$ cd deployment/kubernetes/logging\&monitoring/
 $ ./start_EFK.sh
 ```
 **Note**: This script must be run as root
 
 ### Monitoring Environment ( EFK )
-Using Web-browser to access IP:Port/api/v1/namespaces/kube-system/services/kibana-logging/proxy/,login Kibana
+Using Web-browser to access http://IP:Port/api/v1/namespaces/kube-system/services/kibana-logging/proxy/,login Kibana
 
 #### 1. View logs: Management --> Create index pattern --> Discover 
 
