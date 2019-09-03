@@ -22,8 +22,8 @@ $ ./start_dashboard.sh
 ```
 **Note**: This script must be run as root.
 
-#### Start Kubernetes EFK
-On Kubernetes master node, run below command to start Kubernetes EFK:
+#### Start Kubernetes logging
+On Kubernetes master node, run below command to start Kubernetes logging:
 ```shell
 $ cd deployment/kubernetes/logging
 $ ./start_efk.sh
