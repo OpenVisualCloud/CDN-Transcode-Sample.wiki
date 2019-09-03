@@ -9,10 +9,13 @@ $ ./start_efk.sh
 Use Web-browser access IP:Port/api/v1/namespaces/kube-system/services/kibana-logging/proxy/,sign in Kibana.
 1. View logs: Management --> Create index pattern --> Discover 
 > Select the Management in the left menu bar，Click on the Index patterns button，Start creating index patterns
-<center class="half">
-<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/menu.png" height="450"><IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/logstash.png" height="100">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/menu.png" height="450">
+
+<figure class="third">
+<IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/logstash.png" height="100">
+
 <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/develop/volume/html/image/timestamp.png" height="150">
-</center>
+</figure>
 
 `picture`
 
