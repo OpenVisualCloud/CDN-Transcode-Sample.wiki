@@ -30,7 +30,7 @@ Using Web-browser to access http://<CDN-Transcode Server IP address>:8081/api/v1
 > Select the "Discover" in the left menu bar, see the logs. 
 <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/logs.png" height="350">  
 
-> Select the "+ Add filter", "Field" select "kubernetes.pod_name.keyword" , "Operator" select "is", "Value" select "live-transcode-service-0-xxxx-xxxx" , click "Save" to filter logs of "livetranscode-service-0-xxxx-xxxx" pod.
+> Select the "Filters", input "kubernetes.pod_name : live-transcode-service-xxxx", click "Update" to filter logs of "live-transcode-service-xxxx" pod.
  <IMG src="https://github.com/OpenVisualCloud/CDN-Transcode-Sample/blob/dev_2019q3/volume/html/image/filter.png" height="200">  
 
 > You can check the detailed log from the filtered log list.
