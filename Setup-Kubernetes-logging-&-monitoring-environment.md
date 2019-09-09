@@ -17,7 +17,7 @@ $ ./start_EFK.sh
 **Note**: This script must be run as root
 
 ### Monitoring Environment
-Using Web-browser to access https://<CDN-Transcode Server IP address>:5601 and login Kibana.
+Using Web-browser to access `https://<CDN-Transcode Server IP address>:5601` and login Kibana.
 
 #### 1. View logs: Management --> Create index pattern --> Discover 
 
