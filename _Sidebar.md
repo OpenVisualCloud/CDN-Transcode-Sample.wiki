@@ -9,9 +9,9 @@
 ### Deployment
 - [Deploy on Xeon E3 with Gen GFX using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E3-with-Gen-GFX-using-Kubernetes)
 - [Deploy on VCA2 using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-VCA2-using-Kubernetes)
-- [Deploy on Xeon E5 server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-server-using-Kubernetes)
+- [Deploy on Xeon E5 Server using Kubernetes](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-server-using-Kubernetes)
 - [Deploy on Xeon E5 using Docker Swarm](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Deploy-on-Xeon-E5-using-docker-swarm)
-- [Manual deployment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Manual-Deploy)
+- [Manual Deployment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Manual-Deploy)
 
 ### Tutorial
 - [Running CDN Transcoding on Public Cloud](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Tutorial:-Running-CDN-Transcoding-on-Public-Cloud)
