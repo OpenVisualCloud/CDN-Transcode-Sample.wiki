@@ -8,15 +8,15 @@ When running multiple services and applications on a Kubernetes cluster, a centr
 - Fluentd: Fluentd is an open source data collector, which lets you unify the data collection. it can be run directly on the host, or in a Docker container. Here we will use a DaemonSet to ensure that Fluentd is running on every node.
 - Kibana: Once you have some logs into Elasticsearch, we can add a tool for exploring and analyze them like Kibana.Kibana lets you visualize your Elasticsearch data and navigate the Elastic Stack.
 
-### Start Kubernetes logging & monitoring 
-On Kubernetes master node, run below command to start Kubernetes logging & monitoring:
+### Start Kubernetes logging
+On Kubernetes master node, run below command to start Kubernetes logging:
 ```shell
-$ cd deployment/kubernetes/logging\&monitoring/
+$ cd deployment/kubernetes/logging
 $ ./start_EFK.sh
 ```
 **Note**: This script must be run as root
 
-### Monitoring Environment
+### logging Environment
 Using Web-browser to access `https://<CDN-Transcode Server IP address>:5601` and login Kibana.
 
 #### 1. View logs: Management --> Create index pattern --> Discover 
