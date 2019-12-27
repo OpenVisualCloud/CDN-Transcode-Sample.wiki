@@ -43,11 +43,11 @@ Visit `https://<CDN-Transcode Server IP address>:5601` in your web browser. You 
 #### 2. Save logs: Discover --> Save --> Share
 > On discover page, click on "Save" button to save log and choose "Share" button to create report.
 
-<IMG src="images/kibana/save_log.png" height="150" />
+<IMG src="images/kibana/save_log.png" height="130" />
 
 > You can download log from Management --> Kibana --> Reporting
 
-<IMG src="images/kibana/generate_report.png" height="200" />
+<IMG src="images/kibana/generate_report.png" height="180" />
 
 ***
 #### 3. Create visualization：Visualize --> Create new visualization --> Area --> Source
