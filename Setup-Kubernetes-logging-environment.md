@@ -33,7 +33,7 @@ Visit `https://<CDN-Transcode Server IP address>:5601` in your web browser. You 
 
 > Select the Filters button, input "kubernetes.pod_name : live-transcode-service-xxxx", click on "Update" to filter logs of "live-transcode-service-xxxx" pod.
 
- <IMG src="images/kibana/filter_log.png" height="150">  
+ <IMG src="images/kibana/filter_log.png" height="130">  
 
 > You can check the detailed log from the filtered log list.
 
@@ -43,7 +43,7 @@ Visit `https://<CDN-Transcode Server IP address>:5601` in your web browser. You 
 #### 2. Save logs: Discover --> Save --> Share
 > On discover page, click on "Save" button to save log and choose "Share" button to create report.
 
-<IMG src="images/kibana/save_log.png" height="130" />
+<IMG src="images/kibana/save_log.png" height="150" />
 
 > You can download log from Management --> Kibana --> Reporting
 
