@@ -29,7 +29,7 @@ Visit `https://<CDN-Transcode Server IP address>:5601` in your web browser. You 
 
 > In the left-hand navigation bar, select the Discover button, see the logs.
  
-<IMG src="images/kibana/logs.png" height="350">  
+<IMG src="images/kibana/logs.png" height="200">  
 
 > Select the Filters button, input "kubernetes.pod_name : live-transcode-service-xxxx", click on "Update" to filter logs of "live-transcode-service-xxxx" pod.
 
