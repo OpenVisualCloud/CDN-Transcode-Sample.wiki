@@ -17,3 +17,5 @@ Resoluction|SVT-HEVC|SVT-AV1
 1280x720|712|4148
 1920x1080|1238|6888
 2560x1440|2492|10254
+
+**Note**: The above table specifies how much of the available memory resources a container can use. **The Unit is MiB**.
