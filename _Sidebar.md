@@ -15,7 +15,7 @@
 - [Manual Deployment](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Manual-Deploy)
 
 ### BKM
-- [BKM for resource managerment on SVT coding](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/BKM-for-resource-managerment-on-SVT-coding)
+- [Resource Managerment on SVT Coding](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/BKM-for-resource-managerment-on-SVT-coding)
 
 ### Tutorial
 - [Running CDN Transcoding on Public Cloud](https://github.com/OpenVisualCloud/CDN-Transcode-Sample/wiki/Tutorial:-Running-CDN-Transcoding-on-Public-Cloud)
