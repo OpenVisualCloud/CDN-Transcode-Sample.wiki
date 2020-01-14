@@ -1,4 +1,5 @@
 ## Start CDN Transcode Sample
+```
 user@server:/home/media/workroom/CDN-Transcode-Sample/deployment/kubernetes# make start_kubernetes
 service "kafka-service" deleted
 service "zookeeper-service" deleted
@@ -65,4 +66,4 @@ service/redis-service created
 deployment.extensions/zookeeper-service created
 deployment.extensions/cdn-service created
 deployment.extensions/kafka-service created
-
+```
