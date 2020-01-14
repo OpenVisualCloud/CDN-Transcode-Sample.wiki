@@ -1,4 +1,3 @@
-# Docker swarm deployment on E5
 ## Start CDN transcode service
 Run below steps on CDN-Transcode server to start/stop docker swarm service.
 

@@ -1,4 +1,3 @@
-# Kubernetes Deployment on VCA2
 ## Enable VCA2 (Card 0 CPU 0 for Example)
 On CDN-Transcode Server, run below command to start VCA2:  
 **Note**: Please get vcad file from the VCA2 card owner.

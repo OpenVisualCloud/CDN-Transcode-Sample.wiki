@@ -1,7 +1,6 @@
-
 This tutorial shows the steps of building and running the CDN 1:N Transcoding sample on Amazon Web Services (AWS), Azure Virtual Machine (AZURE) and Google Cloud Platform Virtual Machine (GCP).  
 
-### Create Cluster:
+## Create Cluster:
 
 Create a compute cluster containing at least 1 node with the following node configurations:
 
@@ -16,7 +15,7 @@ Create a compute cluster containing at least 1 node with the following node conf
 
 The above instance configurations should be able to support 4 clients in parallel.   
 
-### Prerequisite
+## Prerequisite
 
 For AWS, run the following commands to install the software packages required to build the sample:
 
@@ -45,7 +44,7 @@ To add a worker to this swarm, run the following command (IP address and token w
 docker swarm join --token SWMTKN-1-5zc7a41qkmlnkzp27a8yiplj8kdpyl2tovs318h3p3mjst8ju4-7m25p4wowiytut5wvdxjcqzho ip
 ```
 
-### Clone and Build:
+## Clone and Build:
 
 ```bash
 git clone https://github.com/OpenVisualCloud/CDN-Transcode-Sample.git
@@ -61,13 +60,13 @@ cd deployment/docker-swarm
 make
 ```
 
-### Start Service
+## Start Service
 
 ```bash
 make start_docker_swarm
 ```
 
-#### Test the Sample
+### Test the Sample
 
 The sample exposes a web interface at port 443. We need to create a SSH tunnel to access it, as follows:   
 

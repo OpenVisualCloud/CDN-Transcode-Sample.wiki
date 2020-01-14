@@ -1,4 +1,3 @@
-# Manual deployment
 ## Setup network topology
 In this guide we use a very simple topology diagram to showcase the interconnection between each nodes. Below is an example:
 ```

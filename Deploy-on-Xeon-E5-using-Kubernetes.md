@@ -1,4 +1,3 @@
-# Kubernetes Deployment on E5
 ## Start CDN transcode service
 ```shell
 $ cd build

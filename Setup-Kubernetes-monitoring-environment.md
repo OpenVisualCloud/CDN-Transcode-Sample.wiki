@@ -1,7 +1,7 @@
-### Introduction
+## Introduction
 Along with tracing and logging, monitoring and alerting are essential components of a Kubernetes observability stack. Setting up monitoring for your Kubernetes cluster allows you to track your resource usage and analyze and debug application errors. we choosed the one popular monitoring solution is the open-source Prometheus, Grafana, and Alertmanager stack, deployed alongside kube-state-metrics and node_exporter to expose cluster-level Kubernetes object metrics as well as machine-level metrics like CPU and memory usage.
 
-### Architecture
+## Architecture
 <IMG src="images/grafana/Kubernetes-Monitoring-Arch.png" height="450">
 
 - Prometheus: Prometheus is a time series database and monitoring tool that works by polling metrics endpoints and scraping and processing the data exposed by these endpoints. It allows you to query this data using PromQL, a time series data query language. In addition, a preconfigured set of Prometheus Alerts, Rules, and Jobs will be stored as a ConfigMap.
@@ -10,7 +10,7 @@ Along with tracing and logging, monitoring and alerting are essential components
 - kube-state-metrics: kube-state-metrics is an add-on agent that listens to the Kubernetes API server and generates metrics about the state of Kubernetes objects like Deployments and Pods. These metrics are served as plaintext on HTTP endpoints and consumed by Prometheus.
 - node-exporter: a Prometheus exporter that runs on cluster nodes and provides OS and hardware metrics like CPU and memory usage to Prometheus. These metrics are also served as plaintext on HTTP endpoints and consumed by Prometheus.
 
-### Starting Kubernetes monitoring
+## Starting Kubernetes monitoring
 On Kubernetes master node, run below command to start Kubernetes monitoring:
 ```shell
 $ cd deployment/kubernetes/monitoring
@@ -18,7 +18,7 @@ $ ./start_monitoring.sh
 ```
 **Note**: This script must be run as root
 
-### Accessing Grafana and Exploring Metrics Data
+## Accessing Grafana and Exploring Metrics Data
 Visit `http://<CDN-Transcode Server IP address>:30001` in your web browser. You should see the following Grafana login page:
 
 <IMG src="images/grafana/login.png" height="300" />
@@ -39,7 +39,7 @@ Click in to the Kubernetes / Nodes dashboard, which visualizes CPU, memory, disk
 
 <IMG src="images/grafana/nodes_dashboard.png" height="300" />
 
-### Accessing Prometheus and Alertmanager
+## Accessing Prometheus and Alertmanager
 Visit `http://<CDN-Transcode Server IP address>:30002` in your web browser. You should see the following Prometheus Graph page:
 
 <IMG src="images/grafana/prometheus.png" height="300" />
