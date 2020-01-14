@@ -21,11 +21,11 @@ sudo systemctl restart docker
 sudo systemctl restart kubelet
 ```
 ## Join slave node into master node
-Run below command on master node console
+Run below command on master node console to generate kubeadm join command
 ```
 sudo kubeadm token generate
 sudo kubeadm token create <generated-token> --print-join-command --ttl=0 | grep "kubeadm join"
 ```
-Run the above generated kubeadm join command on slave node console
+then run the above generated kubeadm join command on slave node console
 
 **NOTE**: please make sure the Kubernetes master environment is ready.
